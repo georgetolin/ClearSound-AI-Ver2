@@ -1,0 +1,979 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClearSound AI — Your music, legally clear</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#07070F;--sur:#0D0D1C;--sur2:#12121F;--sur3:#181828;--b:rgba(255,255,255,0.07);--bh:rgba(255,255,255,0.14);--ac:#00E8CC;--acd:rgba(0,232,204,0.12);--acg:rgba(0,232,204,0.3);--pu:#8B5CF6;--pud:rgba(139,92,246,0.14);--gn:#10B981;--am:#F59E0B;--rd:#EF4444;--tx:#EEEEFF;--tx2:#9898BB;--tx3:#474766;--fh:'Syne',sans-serif;--fb:'DM Sans',sans-serif;--fm:'DM Mono',monospace;--r:10px;--rl:16px}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:var(--bg);color:var(--tx);font-family:var(--fb);font-size:14px;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body::after{content:'';position:fixed;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 512 512' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");opacity:0.022;pointer-events:none;z-index:9999}
+
+/* ─── NAV ─── */
+nav{position:fixed;top:0;left:0;right:0;height:58px;background:rgba(7,7,15,0.92);backdrop-filter:blur(24px);border-bottom:1px solid var(--b);display:flex;align-items:center;padding:0 22px;gap:6px;z-index:500}
+.logo{font-family:var(--fh);font-weight:800;font-size:17px;color:var(--tx);display:flex;align-items:center;gap:9px;margin-right:12px;text-decoration:none;white-space:nowrap}
+.lm{width:28px;height:28px;background:var(--ac);border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--bg);font-weight:900;flex-shrink:0}
+.nlinks{display:flex;align-items:center;gap:1px;flex:1}
+.nb{background:none;border:none;color:var(--tx2);font-family:var(--fb);font-size:13px;font-weight:500;padding:6px 12px;border-radius:7px;cursor:pointer;transition:all .15s;display:flex;align-items:center;gap:5px;white-space:nowrap}
+.nb:hover{background:var(--sur2);color:var(--tx)}
+.nb.active{background:var(--sur2);color:var(--ac)}
+.nb .ico{font-size:14px}
+.nr{display:flex;align-items:center;gap:10px;margin-left:auto}
+.pro-badge{background:linear-gradient(135deg,var(--ac),var(--pu));color:var(--bg);font-size:10px;font-weight:700;font-family:var(--fm);padding:3px 8px;border-radius:20px;letter-spacing:.4px}
+.av{width:30px;height:30px;border-radius:50%;background:var(--sur3);border:1.5px solid var(--bh);display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--tx2);cursor:pointer;font-family:var(--fm);font-weight:500}
+
+/* ─── LAYOUT ─── */
+main{padding-top:58px;min-height:100vh}
+.page{display:none;padding:28px 24px 80px;max-width:1180px;margin:0 auto;animation:fi .2s ease}
+.page.active{display:block}
+@keyframes fi{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.ph{margin-bottom:24px}
+.ph h1{font-family:var(--fh);font-size:26px;font-weight:800;margin-bottom:5px}
+.ph p{color:var(--tx2);font-size:13.5px}
+
+/* ─── UTILITIES ─── */
+.card{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:20px}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:var(--r);font-family:var(--fb);font-size:13px;font-weight:500;cursor:pointer;border:none;transition:all .15s;text-decoration:none;white-space:nowrap}
+.btn-p{background:var(--ac);color:var(--bg)}.btn-p:hover{background:#00fde0;box-shadow:0 0 20px var(--acg)}
+.btn-s{background:var(--sur2);color:var(--tx);border:1px solid var(--b)}.btn-s:hover{border-color:var(--bh);background:var(--sur3)}
+.btn-g{background:none;color:var(--tx2);border:1px solid var(--b)}.btn-g:hover{color:var(--tx);border-color:var(--bh)}
+.btn-pu{background:var(--pu);color:#fff}.btn-pu:hover{background:#9b6eff;box-shadow:0 0 20px rgba(139,92,246,.4)}
+.btn-sm{padding:6px 12px;font-size:12px}
+.btn-xs{padding:4px 9px;font-size:11.5px;border-radius:7px}
+.bdg{display:inline-flex;align-items:center;gap:3px;padding:3px 8px;border-radius:20px;font-size:10.5px;font-weight:600;font-family:var(--fm);letter-spacing:.2px}
+.bc{background:rgba(16,185,129,.13);color:#10B981;border:1px solid rgba(16,185,129,.22)}
+.bw{background:rgba(239,68,68,.13);color:#EF4444;border:1px solid rgba(239,68,68,.22)}
+.ba{background:rgba(245,158,11,.13);color:#F59E0B;border:1px solid rgba(245,158,11,.22)}
+.bi{background:rgba(139,92,246,.13);color:#8B5CF6;border:1px solid rgba(139,92,246,.22)}
+.bac{background:var(--acd);color:var(--ac);border:1px solid rgba(0,232,204,.22)}
+.tag{background:var(--sur2);border:1px solid var(--b);padding:3px 9px;border-radius:6px;font-size:11.5px;color:var(--tx2);cursor:default;display:inline-block}
+.tag.ta{background:var(--acd);border-color:rgba(0,232,204,.3);color:var(--ac)}
+.tag.tp{background:var(--pud);border-color:rgba(139,92,246,.3);color:var(--pu)}
+.sect-title{font-family:var(--fh);font-size:14px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.8px;margin-bottom:14px}
+.divider{height:1px;background:var(--b);margin:16px 0}
+
+/* ─────────────────── SCANNER ─────────────────── */
+.sc-layout{display:grid;grid-template-columns:1fr 320px;gap:20px}
+@media(max-width:860px){.sc-layout{grid-template-columns:1fr}}
+.dropzone{border:2px dashed rgba(0,232,204,.25);border-radius:var(--rl);padding:44px 24px;text-align:center;cursor:pointer;transition:all .2s;background:rgba(0,232,204,.025);position:relative;overflow:hidden;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.dropzone:hover,.dropzone.over{border-color:var(--ac);background:rgba(0,232,204,.05)}
+.dz-icon{width:56px;height:56px;border-radius:14px;background:var(--acd);margin:0 auto 14px;display:flex;align-items:center;justify-content:center;font-size:22px;border:1px solid rgba(0,232,204,.2)}
+.dropzone h3{font-family:var(--fh);font-size:18px;font-weight:700;margin-bottom:7px}
+.dropzone p{color:var(--tx2);font-size:13px;margin-bottom:14px}
+.fmts{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.fmt{background:var(--sur2);border:1px solid var(--b);padding:2px 8px;border-radius:4px;font-family:var(--fm);font-size:10.5px;color:var(--tx3)}
+.scan-prog{display:none}.scan-prog.on{display:block}
+.prog-steps{display:flex;flex-direction:column;gap:10px;margin:16px 0}
+.ps{display:flex;align-items:center;gap:12px;padding:13px 15px;border-radius:var(--r);background:var(--sur2);border:1px solid var(--b);transition:all .3s}
+.ps.active{border-color:var(--ac);background:rgba(0,232,204,.05)}
+.ps.done{border-color:rgba(16,185,129,.3);background:rgba(16,185,129,.04)}
+.ps-ico{width:34px;height:34px;border-radius:50%;background:var(--sur3);display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ps.active .ps-ico{background:var(--acd);animation:pu 1s ease infinite}
+.ps.done .ps-ico{background:rgba(16,185,129,.18)}
+@keyframes pu{0%,100%{opacity:1}50%{opacity:.55}}
+.ps-text{flex:1}
+.ps-text strong{font-weight:500;font-size:13px;display:block}
+.ps-text span{color:var(--tx2);font-size:11.5px}
+.ps-stat{font-family:var(--fm);font-size:11px;color:var(--tx3)}
+.ps.done .ps-stat{color:var(--gn)}
+.ps.active .ps-stat{color:var(--ac)}
+.prog-bar{height:4px;background:var(--sur3);border-radius:2px;overflow:hidden;margin-top:14px}
+.prog-fill{height:100%;background:linear-gradient(90deg,var(--ac),var(--pu));border-radius:2px;width:0;transition:width .4s ease}
+
+.scan-res{display:none}.scan-res.on{display:block}
+.res-head{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:16px;gap:12px}
+.res-head-left h3{font-family:var(--fh);font-size:18px;font-weight:700;margin-bottom:5px}
+.wvfm{height:52px;background:var(--sur2);border-radius:8px;overflow:hidden;margin-bottom:14px;display:flex;align-items:center;padding:0 8px;gap:2px}
+.wv{width:2.5px;border-radius:2px;background:var(--ac);opacity:.65;flex-shrink:0}
+.res-meta{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-bottom:14px}
+.rm{background:var(--sur2);border:1px solid var(--b);border-radius:var(--r);padding:10px 13px}
+.rm label{font-size:10px;color:var(--tx3);font-family:var(--fm);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:3px}
+.rm span{font-size:13.5px;font-weight:500;color:var(--tx)}
+.tags-row{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+.res-acts{display:flex;gap:8px;flex-wrap:wrap}
+.match-alert{border:1px solid rgba(239,68,68,.3);background:rgba(239,68,68,.06);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.clear-alert{border:1px solid rgba(16,185,129,.3);background:rgba(16,185,129,.06);border-radius:var(--r);padding:12px 14px;margin-bottom:14px;display:flex;gap:10px;align-items:flex-start}
+.alert-ico{font-size:18px;flex-shrink:0}
+.alert-text strong{display:block;font-size:13px;font-weight:600;margin-bottom:2px}
+.alert-text p{font-size:12.5px;color:var(--tx2);line-height:1.5}
+
+.rec-list{display:flex;flex-direction:column;gap:4px}
+.ri{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:var(--r);cursor:pointer;transition:background .15s}
+.ri:hover{background:var(--sur2)}
+.ri-ico{width:34px;height:34px;border-radius:8px;background:var(--sur2);display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0}
+.ri-info{flex:1;min-width:0}
+.ri-info strong{font-size:13px;font-weight:500;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri-info span{font-size:11px;color:var(--tx2)}
+
+/* ─────────────────── MARKETPLACE ─────────────────── */
+.mkt-bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;align-items:center}
+.msearch{flex:1;min-width:180px;background:var(--sur2);border:1px solid var(--b);border-radius:8px;padding:8px 13px;color:var(--tx);font-family:var(--fb);font-size:13px;outline:none;transition:border-color .15s}
+.msearch:focus{border-color:var(--ac)}.msearch::placeholder{color:var(--tx3)}
+.fc{padding:7px 13px;border-radius:8px;background:var(--sur2);border:1px solid var(--b);color:var(--tx2);font-size:12.5px;cursor:pointer;transition:all .15s;font-family:var(--fb)}
+.fc:hover{border-color:var(--bh);color:var(--tx)}
+.fc.on{background:var(--acd);border-color:rgba(0,232,204,.35);color:var(--ac)}
+.sg{display:grid;grid-template-columns:repeat(auto-fill,minmax(268px,1fr));gap:14px}
+.sc{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:15px;transition:all .2s;cursor:pointer;position:relative;overflow:hidden}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,var(--ac),var(--pu));opacity:0;transition:opacity .2s}
+.sc:hover{border-color:var(--bh);transform:translateY(-2px);box-shadow:0 8px 28px rgba(0,0,0,.35)}
+.sc:hover::before{opacity:1}
+.sc-hd{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:10px}
+.swv{height:42px;background:var(--sur2);border-radius:6px;margin-bottom:10px;display:flex;align-items:center;padding:4px 7px;gap:1.5px;position:relative;overflow:hidden;cursor:pointer}
+.swv .ply{position:absolute;inset:0;background:rgba(0,232,204,.1);display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .15s;font-size:16px}
+.sc:hover .ply{opacity:1}
+.mwv{width:2px;border-radius:1px;background:var(--ac);opacity:.5;flex-shrink:0}
+.mwv.pu{background:var(--pu)}
+.st{font-family:var(--fh);font-size:14.5px;font-weight:700;margin-bottom:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc2{font-size:11.5px;color:var(--tx2);margin-bottom:9px}
+.stags{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:11px}
+.sf{display:flex;align-items:center;justify-content:space-between}
+.spr{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--ac)}
+.spr.free{color:var(--gn)}
+.verified-ico{color:var(--ac);font-size:13px}
+
+.player-bar{position:fixed;bottom:0;left:0;right:0;height:62px;background:rgba(7,7,15,.96);backdrop-filter:blur(24px);border-top:1px solid var(--b);display:flex;align-items:center;padding:0 22px;gap:14px;z-index:400;transform:translateY(100%);transition:transform .3s}
+.player-bar.on{transform:translateY(0)}
+.pi{flex:1;min-width:0}
+.pi strong{font-size:13px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pi span{font-size:11px;color:var(--tx2)}
+.pcs{display:flex;align-items:center;gap:9px}
+.pbt{width:32px;height:32px;border-radius:50%;background:var(--sur2);border:1px solid var(--b);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;transition:all .15s}
+.pbt:hover{border-color:var(--bh);background:var(--sur3)}
+.pbt.main{background:var(--ac);border-color:var(--ac);color:var(--bg);width:36px;height:36px;font-size:15px}
+.pbt.main:hover{background:#00fde0}
+.pp{flex:2;height:3px;background:var(--sur3);border-radius:2px;cursor:pointer;position:relative}
+.pp-fill{height:100%;background:var(--ac);border-radius:2px;pointer-events:none}
+.pt{font-family:var(--fm);font-size:11px;color:var(--tx2);min-width:38px;text-align:right}
+
+/* ─────────────────── LOCKER ─────────────────── */
+.lk-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:24px}
+@media(max-width:700px){.lk-stats{grid-template-columns:repeat(2,1fr)}}
+.sk{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:17px 18px}
+.sk label{font-size:10px;color:var(--tx3);font-family:var(--fm);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:7px}
+.sk .sn{font-family:var(--fh);font-size:24px;font-weight:800;color:var(--tx)}
+.sk .ss{font-size:11px;color:var(--tx2);margin-top:2px}
+.ll{display:flex;flex-direction:column;gap:9px}
+.li{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:15px 18px;cursor:pointer;transition:all .2s}
+.li:hover{border-color:var(--bh)}
+.li.exp{border-color:rgba(0,232,204,.3)}
+.li-main{display:flex;align-items:center;gap:13px}
+.li-ico{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0}
+.li-info{flex:1;min-width:0}
+.li-info strong{font-size:13.5px;font-weight:600;display:block;margin-bottom:2px}
+.li-info span{font-size:11.5px;color:var(--tx2)}
+.li-acts{display:flex;align-items:center;gap:7px;flex-shrink:0}
+.li-det{display:none;margin-top:14px;padding-top:14px;border-top:1px solid var(--b)}
+.li.exp .li-det{display:block}
+.cert{background:var(--sur2);border:1px solid rgba(0,232,204,.18);border-radius:var(--r);padding:14px;font-family:var(--fm);font-size:11.5px;line-height:1.9}
+.cr{display:flex;gap:10px;flex-wrap:wrap}
+.ck{color:var(--tx3);min-width:130px;flex-shrink:0}
+.cv{color:var(--tx);word-break:break-all}
+.cv.hash{color:var(--ac);cursor:pointer}
+.cv.hash:hover{text-decoration:underline}
+
+/* ─────────────────── LEGAL AI ─────────────────── */
+.la-layout{display:grid;grid-template-columns:1fr 268px;gap:18px;height:calc(100vh - 136px);min-height:480px}
+@media(max-width:860px){.la-layout{grid-template-columns:1fr;height:auto}}
+.cc{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);display:flex;flex-direction:column;overflow:hidden}
+.ch{padding:14px 18px;border-bottom:1px solid var(--b);display:flex;align-items:center;gap:11px;flex-shrink:0}
+.aav{width:34px;height:34px;border-radius:9px;background:linear-gradient(135deg,var(--ac),var(--pu));display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.ch-info strong{font-size:13.5px;font-weight:600;display:block}
+.ch-info span{font-size:11.5px;color:var(--tx2)}
+.on-dot{width:7px;height:7px;background:var(--gn);border-radius:50%;flex-shrink:0;box-shadow:0 0 8px rgba(16,185,129,.6)}
+.cms{flex:1;overflow-y:auto;padding:18px;display:flex;flex-direction:column;gap:14px}
+.cms::-webkit-scrollbar{width:3px}
+.cms::-webkit-scrollbar-thumb{background:var(--sur3);border-radius:2px}
+.msg{display:flex;gap:9px;max-width:90%}
+.msg.u{align-self:flex-end;flex-direction:row-reverse}
+.mav{width:26px;height:26px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0;margin-top:3px}
+.msg.ai .mav{background:linear-gradient(135deg,var(--ac),var(--pu));color:#fff;font-size:13px}
+.msg.u .mav{background:var(--sur3);color:var(--tx2)}
+.mb{padding:11px 13px;border-radius:11px;font-size:13px;line-height:1.65}
+.msg.ai .mb{background:var(--sur2);border:1px solid var(--b);border-radius:11px 11px 11px 3px}
+.msg.u .mb{background:var(--acd);border:1px solid rgba(0,232,204,.22);border-radius:11px 11px 3px 11px}
+.mb p{margin-bottom:7px}.mb p:last-child{margin-bottom:0}
+.mb ul{padding-left:16px;margin:5px 0}
+.mb li{margin-bottom:4px;font-size:12.5px;color:var(--tx2)}
+.mb strong{color:var(--ac);font-weight:600}
+.mb .disclaimer{font-size:11px;color:var(--tx3);border-top:1px solid var(--b);margin-top:8px;padding-top:8px;font-style:italic}
+.tyi{display:none;gap:5px;align-items:center;padding:11px 14px;background:var(--sur2);border:1px solid var(--b);border-radius:11px 11px 11px 3px;max-width:90%;width:fit-content}
+.tyi.on{display:flex}
+.td{width:6px;height:6px;border-radius:50%;background:var(--tx3);animation:ty 1.2s ease infinite}
+.td:nth-child(2){animation-delay:.2s}.td:nth-child(3){animation-delay:.4s}
+@keyframes ty{0%,100%{transform:translateY(0);opacity:.4}50%{transform:translateY(-4px);opacity:1}}
+.cia{padding:14px;border-top:1px solid var(--b);display:flex;gap:9px;align-items:flex-end;flex-shrink:0}
+.cta{flex:1;background:var(--sur2);border:1px solid var(--b);border-radius:var(--r);padding:9px 13px;color:var(--tx);font-family:var(--fb);font-size:13px;resize:none;outline:none;transition:border-color .15s;line-height:1.5;max-height:110px;min-height:40px}
+.cta:focus{border-color:var(--ac)}.cta::placeholder{color:var(--tx3)}
+.api-note{background:rgba(245,158,11,.1);border:1px solid rgba(245,158,11,.3);border-radius:var(--r);padding:10px 13px;font-size:12px;color:var(--am);display:flex;gap:8px;align-items:flex-start;margin-bottom:14px}
+
+.qps{display:flex;flex-direction:column;gap:7px;background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:16px;height:fit-content}
+.qp{background:var(--sur2);border:1px solid var(--b);border-radius:var(--r);padding:11px 13px;cursor:pointer;transition:all .15s;font-size:12px;color:var(--tx2);text-align:left}
+.qp:hover{border-color:var(--ac);color:var(--tx);background:var(--acd)}
+.qp strong{display:block;font-size:12.5px;color:var(--tx);margin-bottom:2px;font-weight:500}
+
+.la-ref{display:flex;flex-direction:column;gap:9px}
+.ref-card{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:14px}
+.ref-card h4{font-family:var(--fh);font-size:13px;font-weight:700;margin-bottom:10px;color:var(--tx2);text-transform:uppercase;letter-spacing:.5px}
+.ref-item{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--b);font-size:12.5px}
+.ref-item:last-child{border-bottom:none;padding-bottom:0}
+.ref-ico{font-size:14px;flex-shrink:0}
+
+/* ─────────────────── DAW PLUGIN ─────────────────── */
+.daw-hero{background:linear-gradient(135deg,rgba(0,232,204,.06),rgba(139,92,246,.08));border:1px solid rgba(0,232,204,.15);border-radius:var(--rl);padding:44px;text-align:center;margin-bottom:24px;position:relative;overflow:hidden}
+.daw-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% -20%,rgba(0,232,204,.12) 0%,transparent 70%)}
+.daw-hero h2{font-family:var(--fh);font-size:30px;font-weight:800;margin-bottom:10px;position:relative}
+.daw-hero p{color:var(--tx2);max-width:500px;margin:0 auto 22px;font-size:14px;position:relative}
+.daw-hero .btns{display:flex;gap:10px;justify-content:center;position:relative}
+.daw-logos{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:center;margin-top:22px;position:relative}
+.dlg{background:var(--sur2);border:1px solid var(--b);padding:7px 15px;border-radius:8px;font-size:12px;font-weight:600;color:var(--tx2);font-family:var(--fm);transition:all .15s}
+.dlg:hover{border-color:var(--bh);color:var(--tx)}
+.dg3{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:700px){.dg3{grid-template-columns:1fr}}
+.df{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:20px;transition:border-color .2s}
+.df:hover{border-color:var(--bh)}
+.dfi{font-size:26px;margin-bottom:11px}
+.df h4{font-family:var(--fh);font-size:14.5px;font-weight:700;margin-bottom:6px}
+.df p{font-size:12.5px;color:var(--tx2);line-height:1.6}
+.dsteps{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:22px}
+@media(max-width:700px){.dsteps{grid-template-columns:1fr}}
+.dstep{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:20px;position:relative}
+.dsn{width:30px;height:30px;border-radius:50%;background:var(--acd);border:1px solid rgba(0,232,204,.3);color:var(--ac);font-family:var(--fm);font-weight:600;font-size:13px;display:flex;align-items:center;justify-content:center;margin-bottom:11px}
+.dstep h4{font-family:var(--fh);font-size:14px;font-weight:700;margin-bottom:5px}
+.dstep p{font-size:12.5px;color:var(--tx2)}
+.ver-box{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:18px 20px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px}
+.ver-info label{font-size:11px;color:var(--tx3);font-family:var(--fm);text-transform:uppercase;letter-spacing:.6px;display:block;margin-bottom:4px}
+.ver-info strong{font-size:14px;font-weight:600}
+.ver-info span{font-size:12px;color:var(--tx2);margin-left:8px}
+
+/* ─── TOAST ─── */
+.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--sur2);border:1px solid var(--b);border-radius:10px;padding:10px 18px;font-size:13px;color:var(--tx);z-index:600;opacity:0;transition:all .3s;white-space:nowrap}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+
+/* ─── MODAL ─── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:700;display:none;align-items:center;justify-content:center;padding:20px}
+.modal-bg.on{display:flex}
+.modal{background:var(--sur);border:1px solid var(--b);border-radius:var(--rl);padding:24px;max-width:460px;width:100%;animation:fi .2s ease}
+.modal h3{font-family:var(--fh);font-size:18px;font-weight:800;margin-bottom:6px}
+.modal p{color:var(--tx2);font-size:13px;margin-bottom:18px}
+.modal-acts{display:flex;gap:9px;justify-content:flex-end;margin-top:20px}
+.lic-opts{display:flex;flex-direction:column;gap:9px}
+.lo{background:var(--sur2);border:1.5px solid var(--b);border-radius:var(--r);padding:14px 16px;cursor:pointer;transition:all .15s}
+.lo:hover{border-color:var(--ac)}
+.lo.sel{border-color:var(--ac);background:var(--acd)}
+.lo strong{display:block;font-size:13.5px;margin-bottom:2px}
+.lo span{font-size:12px;color:var(--tx2)}
+.lo .lo-pr{font-family:var(--fh);font-size:16px;font-weight:700;color:var(--ac);float:right}
+
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--sur3);border-radius:3px}
+</style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav>
+  <a class="logo" href="#" onclick="nav('scanner');return false">
+    <span class="lm">CS</span>ClearSound AI
+  </a>
+  <div class="nlinks">
+    <button class="nb active" onclick="nav('scanner')" id="nb-scanner"><span class="ico">🔍</span>Scanner</button>
+    <button class="nb" onclick="nav('market')" id="nb-market"><span class="ico">🎵</span>Marketplace</button>
+    <button class="nb" onclick="nav('locker')" id="nb-locker"><span class="ico">🔐</span>License Locker</button>
+    <button class="nb" onclick="nav('legal')" id="nb-legal"><span class="ico">⚖️</span>Legal AI</button>
+    <button class="nb" onclick="nav('daw')" id="nb-daw"><span class="ico">🎛️</span>DAW Plugin</button>
+  </div>
+  <div class="nr">
+    <span class="pro-badge">PRO</span>
+    <div class="av" title="Profile">MJ</div>
+  </div>
+</nav>
+
+<!-- ────────────── SCANNER PAGE ────────────── -->
+<div class="page active" id="pg-scanner">
+  <div class="ph"><h1>AI Sample Scanner</h1><p>Upload any audio file to detect copyright status, auto-tag metadata, and verify licensing.</p></div>
+  <div class="sc-layout">
+    <div>
+      <!-- Drop zone -->
+      <div class="dropzone" id="dz" onclick="document.getElementById('fileInp').click()" ondragover="dzOver(event)" ondragleave="dzOut(event)" ondrop="dzDrop(event)">
+        <div class="dz-icon">🎧</div>
+        <h3>Drop your audio file here</h3>
+        <p>or click to browse your files</p>
+        <button class="btn btn-p" onclick="triggerDemo(event)">▶ Run Demo Scan</button>
+        <div class="fmts">
+          <span class="fmt">MP3</span><span class="fmt">WAV</span><span class="fmt">AIFF</span>
+          <span class="fmt">FLAC</span><span class="fmt">OGG</span><span class="fmt">M4A</span>
+        </div>
+        <input type="file" id="fileInp" accept="audio/*" style="display:none" onchange="startScan(this.files[0])">
+      </div>
+
+      <!-- Scan Progress -->
+      <div class="scan-prog" id="scanProg">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+          <strong style="font-family:var(--fh);font-size:15px">Analyzing: <span id="scanFileName">sample.wav</span></strong>
+          <span class="bdg bac" id="scanPct">0%</span>
+        </div>
+        <div class="prog-steps">
+          <div class="ps" id="ps1"><div class="ps-ico">🔊</div><div class="ps-text"><strong>Audio fingerprinting</strong><span>Generating acoustic signature via Chromaprint</span></div><span class="ps-stat" id="s1stat">Waiting…</span></div>
+          <div class="ps" id="ps2"><div class="ps-ico">🧠</div><div class="ps-text"><strong>CNN spectrogram analysis</strong><span>Pattern matching against 48M+ indexed tracks</span></div><span class="ps-stat" id="s2stat">Waiting…</span></div>
+          <div class="ps" id="ps3"><div class="ps-ico">📋</div><div class="ps-text"><strong>License database lookup</strong><span>Checking ASCAP, BMI, PRS, ContentID records</span></div><span class="ps-stat" id="s3stat">Waiting…</span></div>
+          <div class="ps" id="ps4"><div class="ps-ico">🏷️</div><div class="ps-text"><strong>Smart metadata tagging</strong><span>BPM detection, key analysis, genre classification</span></div><span class="ps-stat" id="s4stat">Waiting…</span></div>
+        </div>
+        <div class="prog-bar"><div class="prog-fill" id="progFill"></div></div>
+      </div>
+
+      <!-- Results -->
+      <div class="scan-res" id="scanRes">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;flex-wrap:wrap;gap:10px">
+          <div>
+            <div id="resAlert"></div>
+            <h3 style="font-family:var(--fh);font-size:19px;font-weight:800" id="resTitle">—</h3>
+            <p style="font-size:12.5px;color:var(--tx2)" id="resArtist">—</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
+            <span class="bdg" id="resBadge">—</span>
+            <span class="bdg bi" id="resConf">—</span>
+          </div>
+        </div>
+        <div class="wvfm" id="resWave"></div>
+        <div class="res-meta">
+          <div class="rm"><label>BPM</label><span id="rmBpm">—</span></div>
+          <div class="rm"><label>Key</label><span id="rmKey">—</span></div>
+          <div class="rm"><label>Duration</label><span id="rmDur">—</span></div>
+          <div class="rm"><label>Genre</label><span id="rmGenre">—</span></div>
+          <div class="rm"><label>License Status</label><span id="rmLic">—</span></div>
+          <div class="rm"><label>Rights Holder</label><span id="rmRh">—</span></div>
+        </div>
+        <div class="sect-title">Auto-generated tags</div>
+        <div class="tags-row" id="resTags"></div>
+        <div class="divider"></div>
+        <div class="res-acts" id="resActs"></div>
+        <div style="margin-top:14px;display:flex;gap:8px;align-items:center">
+          <button class="btn btn-g btn-sm" onclick="resetScanner()">⟵ Scan another file</button>
+          <span style="font-size:11.5px;color:var(--tx3)">Scanned <span id="scanTime">—</span></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar: Recent scans -->
+    <div>
+      <div class="card" style="margin-bottom:14px">
+        <div class="sect-title">Recent scans</div>
+        <div class="rec-list" id="recList"></div>
+      </div>
+      <div class="card">
+        <div class="sect-title">Scanner stats</div>
+        <div style="display:flex;flex-direction:column;gap:12px">
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--tx2)">Files scanned</span><strong style="font-family:var(--fm)">2,847</strong></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--tx2)">Copyright flags</span><strong style="font-family:var(--fm);color:var(--rd)">312</strong></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--tx2)">Clear samples</span><strong style="font-family:var(--fm);color:var(--gn)">2,535</strong></div>
+          <div style="display:flex;justify-content:space-between;align-items:center;font-size:13px"><span style="color:var(--tx2)">Accuracy</span><strong style="font-family:var(--fm);color:var(--ac)">99.2%</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────── MARKETPLACE PAGE ────────────── -->
+<div class="page" id="pg-market">
+  <div class="ph"><h1>Verified Marketplace</h1><p>Browse and license pre-cleared, legally verified sounds from independent creators worldwide.</p></div>
+  <div class="mkt-bar">
+    <input class="msearch" type="text" placeholder="🔍 Search sounds, creators, genres…" id="mktSearch" oninput="filterMarket()">
+    <button class="fc on" onclick="filterBy('all',this)">All</button>
+    <button class="fc" onclick="filterBy('Hip-Hop',this)">Hip-Hop</button>
+    <button class="fc" onclick="filterBy('Electronic',this)">Electronic</button>
+    <button class="fc" onclick="filterBy('Cinematic',this)">Cinematic</button>
+    <button class="fc" onclick="filterBy('Lo-Fi',this)">Lo-Fi</button>
+    <button class="fc" onclick="filterBy('free',this)">Free</button>
+  </div>
+  <div class="sg" id="soundsGrid"></div>
+</div>
+
+<!-- ────────────── LICENSE LOCKER PAGE ────────────── -->
+<div class="page" id="pg-locker">
+  <div class="ph"><h1>License Locker</h1><p>Your blockchain-verified license certificates. Tamper-proof proof-of-clearance for every asset.</p></div>
+  <div class="lk-stats">
+    <div class="sk"><label>Total licenses</label><div class="sn">24</div><div class="ss">↑ 3 this month</div></div>
+    <div class="sk"><label>Active assets</label><div class="sn">24</div><div class="ss">All verified</div></div>
+    <div class="sk"><label>Blockchain certs</label><div class="sn" style="color:var(--ac)">24</div><div class="ss">Polygon network</div></div>
+    <div class="sk"><label>Expiring soon</label><div class="sn" style="color:var(--am)">2</div><div class="ss">Within 30 days</div></div>
+  </div>
+  <div class="ll" id="lockerList"></div>
+</div>
+
+<!-- ────────────── LEGAL AI PAGE ────────────── -->
+<div class="page" id="pg-legal">
+  <div class="ph"><h1>AI Legal Assistant</h1><p>Ask anything about music copyright, sample clearance, and licensing law.</p></div>
+  <div class="api-note" id="apiNote">⚠️ <div><strong style="color:var(--am)">API key required for live AI.</strong> The assistant is currently in demo mode with pre-written responses. To enable live AI, add your Anthropic API key in the <code style="font-family:var(--fm);font-size:11px">apiKey</code> variable in the source code.</div></div>
+  <div class="la-layout">
+    <div class="cc">
+      <div class="ch">
+        <div class="aav">⚖️</div>
+        <div class="ch-info"><strong>ClearSound Legal AI</strong><span>Music copyright &amp; licensing specialist</span></div>
+        <div class="on-dot" style="margin-left:auto"></div>
+      </div>
+      <div class="cms" id="chatMsgs">
+        <div class="msg ai">
+          <div class="mav">⚖️</div>
+          <div class="mb">
+            <p>Hello! I'm your <strong>ClearSound Legal AI</strong>, trained on music copyright law, licensing regulations, and clearance procedures across major territories.</p>
+            <p>I can help you with:</p>
+            <ul>
+              <li>Understanding sample clearance requirements</li>
+              <li>Explaining license types (RF, CC, sync, master, mechanical)</li>
+              <li>Fair use analysis for music</li>
+              <li>YouTube Content ID and monetization</li>
+              <li>International copyright differences</li>
+            </ul>
+            <p class="disclaimer">⚠️ I provide general legal information, not legal advice. For specific legal matters, always consult a qualified music attorney.</p>
+          </div>
+        </div>
+      </div>
+      <div class="tyi" id="typingInd">
+        <div class="td"></div><div class="td"></div><div class="td"></div>
+        <span style="font-size:12px;color:var(--tx2);margin-left:6px">ClearSound AI is thinking…</span>
+      </div>
+      <div class="cia">
+        <textarea class="cta" id="chatInput" placeholder="Ask about copyright, licensing, fair use…" rows="1" onkeydown="chatKey(event)" oninput="autoResize(this)"></textarea>
+        <button class="btn btn-p btn-sm" onclick="sendChat()">Send ↗</button>
+      </div>
+    </div>
+    <div class="la-ref">
+      <div class="qps">
+        <div class="sect-title" style="margin-bottom:10px">Quick questions</div>
+        <button class="qp" onclick="askQuestion('Can I sample a song if I only use 2 seconds of it?')"><strong>The 2-second rule</strong>Is a short sample always safe?</button>
+        <button class="qp" onclick="askQuestion('What is the difference between a master license and a sync license?')"><strong>Master vs sync license</strong>What do I actually need?</button>
+        <button class="qp" onclick="askQuestion('How does YouTube Content ID work and can it claim my music?')"><strong>YouTube Content ID</strong>How does it affect creators?</button>
+        <button class="qp" onclick="askQuestion('What does royalty-free actually mean? Do I ever have to pay royalties?')"><strong>Royalty-free explained</strong>Is it really free?</button>
+        <button class="qp" onclick="askQuestion('Can I use a sample that is in the public domain for commercial use?')"><strong>Public domain samples</strong>Are they truly free to use?</button>
+        <button class="qp" onclick="askQuestion('What is fair use in music and does it protect me from copyright claims?')"><strong>Fair use in music</strong>What are the real protections?</button>
+      </div>
+      <div class="ref-card">
+        <h4>License types</h4>
+        <div class="ref-item"><span class="ref-ico">🔓</span><div><div style="font-size:12.5px;font-weight:500">Royalty-Free (RF)</div><div style="font-size:11px;color:var(--tx2)">One-time fee, unlimited use</div></div></div>
+        <div class="ref-item"><span class="ref-ico">🎬</span><div><div style="font-size:12.5px;font-weight:500">Sync License</div><div style="font-size:11px;color:var(--tx2)">Video/film synchronization</div></div></div>
+        <div class="ref-item"><span class="ref-ico">💿</span><div><div style="font-size:12.5px;font-weight:500">Master License</div><div style="font-size:11px;color:var(--tx2)">Use of original recording</div></div></div>
+        <div class="ref-item"><span class="ref-ico">🎸</span><div><div style="font-size:12.5px;font-weight:500">Mechanical License</div><div style="font-size:11px;color:var(--tx2)">Cover/reproduction rights</div></div></div>
+        <div class="ref-item"><span class="ref-ico">🌐</span><div><div style="font-size:12.5px;font-weight:500">Creative Commons</div><div style="font-size:11px;color:var(--tx2)">Open licensing with conditions</div></div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ────────────── DAW PLUGIN PAGE ────────────── -->
+<div class="page" id="pg-daw">
+  <div class="ph"><h1>DAW Plugin</h1><p>Scan and clear samples directly inside your digital audio workstation — no browser required.</p></div>
+  <div class="daw-hero">
+    <h2>ClearSound AI — Inside Your DAW</h2>
+    <p>The world's first copyright clearance plugin that works directly in Ableton, Logic, FL Studio, Pro Tools, and Cubase. Scan samples, check licenses, and buy clearance without leaving your session.</p>
+    <div class="btns">
+      <button class="btn btn-p" onclick="toast('Download started! Check your downloads folder.')">⬇ Download Free (v2.4.1)</button>
+      <button class="btn btn-s" onclick="toast('Documentation opened in new tab.')">📖 Documentation</button>
+    </div>
+    <div class="daw-logos">
+      <span class="dlg">Ableton Live 11+</span>
+      <span class="dlg">Logic Pro X+</span>
+      <span class="dlg">FL Studio 21+</span>
+      <span class="dlg">Pro Tools 2023+</span>
+      <span class="dlg">Cubase 13+</span>
+      <span class="dlg">Bitwig 5+</span>
+    </div>
+  </div>
+
+  <div class="sect-title">How it works</div>
+  <div class="dsteps">
+    <div class="dstep"><div class="dsn">1</div><h4>Install the plugin</h4><p>Download the VST3/AU installer. It auto-detects your installed DAWs and installs to the correct plugin folders.</p></div>
+    <div class="dstep"><div class="dsn">2</div><h4>Select any sample</h4><p>Right-click any audio clip in your session timeline. Choose "Scan with ClearSound AI" from the context menu.</p></div>
+    <div class="dstep"><div class="dsn">3</div><h4>Get instant clearance</h4><p>Results appear in under 3 seconds. Buy licenses, add to your Locker, or replace the sample directly from the plugin panel.</p></div>
+  </div>
+
+  <div class="sect-title">Plugin features</div>
+  <div class="dg3">
+    <div class="df"><div class="dfi">⚡</div><h4>Real-time scanning</h4><p>Scan samples as you drop them into your project. Get instant copyright alerts before you even start building.</p></div>
+    <div class="df"><div class="dfi">🛒</div><h4>In-DAW marketplace</h4><p>Browse the ClearSound marketplace without leaving your session. One-click purchase and auto-import cleared replacements.</p></div>
+    <div class="df"><div class="dfi">🔐</div><h4>Session license report</h4><p>Generate a complete license report for your entire project. Export PDF documentation for label or sync submission.</p></div>
+    <div class="df"><div class="dfi">🏷️</div><h4>Auto-tag metadata</h4><p>Automatically populate BPM, key, genre, and mood tags for every sample in your session library.</p></div>
+    <div class="df"><div class="dfi">📊</div><h4>License dashboard</h4><p>See all licenses for a session at a glance. Color-coded status: green = cleared, amber = expiring, red = unlicensed.</p></div>
+    <div class="df"><div class="dfi">🔗</div><h4>Locker sync</h4><p>Purchases made in the plugin sync instantly to your License Locker. Blockchain certs auto-generated for every transaction.</p></div>
+  </div>
+
+  <div class="sect-title">System requirements & version</div>
+  <div class="ver-box">
+    <div class="ver-info"><label>Current version</label><strong>v2.4.1</strong><span style="color:var(--gn)">● Latest</span></div>
+    <div class="ver-info"><label>Platform</label><strong>macOS 12+ / Windows 10+</strong></div>
+    <div class="ver-info"><label>Format</label><strong>VST3, AU, AAX</strong></div>
+    <div class="ver-info"><label>Size</label><strong>18.4 MB</strong></div>
+    <div class="ver-info"><label>Released</label><strong>June 2025</strong></div>
+    <button class="btn btn-p" onclick="toast('Download started!')">⬇ Download</button>
+  </div>
+</div>
+
+<!-- ─── PLAYER BAR ─── -->
+<div class="player-bar" id="playerBar">
+  <div class="pi" id="playerInfo"><strong>—</strong><span>—</span></div>
+  <div class="pcs">
+    <button class="pbt" onclick="playerPrev()">⏮</button>
+    <button class="pbt main" id="playBtn" onclick="togglePlay()">▶</button>
+    <button class="pbt" onclick="playerNext()">⏭</button>
+  </div>
+  <div class="pp" id="progressBar" onclick="seekPlayer(event)">
+    <div class="pp-fill" id="progressFill" style="width:0%"></div>
+  </div>
+  <span class="pt" id="playerTime">0:00</span>
+  <button class="btn btn-p btn-sm" onclick="openBuyModal(currentPlaying)" style="flex-shrink:0">Get License</button>
+  <button class="btn btn-g btn-sm" onclick="closePlayer()" style="flex-shrink:0">✕</button>
+</div>
+
+<!-- ─── BUY MODAL ─── -->
+<div class="modal-bg" id="buyModal">
+  <div class="modal">
+    <h3 id="modalTitle">License this sound</h3>
+    <p id="modalDesc">Choose your license type for the best fit for your project.</p>
+    <div class="lic-opts" id="licOpts"></div>
+    <div class="modal-acts">
+      <button class="btn btn-g btn-sm" onclick="closeBuyModal()">Cancel</button>
+      <button class="btn btn-p btn-sm" onclick="completePurchase()">Complete Purchase →</button>
+    </div>
+  </div>
+</div>
+
+<!-- ─── TOAST ─── -->
+<div class="toast" id="toastEl"></div>
+
+<script>
+// ───────────────────────── CONFIG ─────────────────────────
+const apiKey = ''; // Add your Anthropic API key here for live AI
+
+// ───────────────────────── NAVIGATION ─────────────────────
+function nav(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.nb').forEach(b => b.classList.remove('active'));
+  document.getElementById('pg-' + page).classList.add('active');
+  document.getElementById('nb-' + page).classList.add('active');
+}
+
+// ───────────────────────── MARKETPLACE DATA ───────────────
+const sounds = [
+  {id:1,title:"Amen Break Repack",creator:"LoopArchive",genre:"Hip-Hop",bpm:165,key:"—",price:0,license:"CC0",verified:true,tags:["breaks","classic","punchy","170bpm"]},
+  {id:2,title:"Neo Soul Drum Kit",creator:"BeatsByMarcus",genre:"Hip-Hop",bpm:89,key:"—",price:29,license:"RF",verified:true,tags:["drums","soul","warm","organic"]},
+  {id:3,title:"Synthwave Bass Pack",creator:"RetroAudioLab",genre:"Electronic",bpm:120,key:"Fm",price:19,license:"RF",verified:true,tags:["bass","synth","80s","drive"]},
+  {id:4,title:"Cinematic Tension Swells",creator:"OrchestraVault",genre:"Cinematic",bpm:0,key:"Dm",price:49,license:"RF",verified:true,tags:["strings","tension","epic","trailer"]},
+  {id:5,title:"Lo-Fi Chill Loops Vol.3",creator:"CassetteDreams",genre:"Lo-Fi",bpm:72,key:"Cm",price:12,license:"RF",verified:true,tags:["lofi","vinyl","chill","study"]},
+  {id:6,title:"Trap 808 Essentials",creator:"ATLBeatLab",genre:"Hip-Hop",bpm:140,key:"—",price:0,license:"CC0",verified:true,tags:["808","trap","sub","bounce"]},
+  {id:7,title:"Ambient Textures Pack",creator:"DroneForge",genre:"Electronic",bpm:0,key:"—",price:22,license:"RF",verified:true,tags:["ambient","texture","pad","atmospheric"]},
+  {id:8,title:"Orchestral Brass Hits",creator:"OrchestraVault",genre:"Cinematic",bpm:0,key:"—",price:39,license:"RF",verified:true,tags:["brass","hits","powerful","film"]},
+  {id:9,title:"UK Drill Stems",creator:"NorthLondonBeats",genre:"Hip-Hop",bpm:140,key:"Gm",price:24,license:"RF",verified:true,tags:["drill","dark","melodic","slide"]},
+  {id:10,title:"Jazz Chord Samples",creator:"BlueNoteVault",genre:"Lo-Fi",bpm:92,key:"Eb",price:0,license:"CC",verified:true,tags:["jazz","chords","piano","warm"]},
+  {id:11,title:"Cyberpunk FX Bundle",creator:"NeonSoundLab",genre:"Electronic",bpm:0,key:"—",price:18,license:"RF",verified:true,tags:["sfx","cyber","glitch","future"]},
+  {id:12,title:"Taiko Percussion Kit",creator:"TokyoSoundcraft",genre:"Cinematic",bpm:0,key:"—",price:34,license:"RF",verified:true,tags:["drums","taiko","epic","powerful"]},
+];
+
+let activeFilter = 'all';
+let currentPlaying = null;
+let isPlaying = false;
+let playerTimer = null;
+let playerProgress = 0;
+
+function buildMarket() {
+  renderSounds(sounds);
+}
+
+function renderSounds(list) {
+  const grid = document.getElementById('soundsGrid');
+  grid.innerHTML = list.map(s => {
+    const waves = Array.from({length:44},(_,i)=>
+      `<div class="mwv${s.genre==='Electronic'&&i%3===0?' pu':''}" style="height:${4+Math.abs(Math.sin(i*0.7+(s.id*1.3)))*26}px"></div>`
+    ).join('');
+    const priceLbl = s.price===0 ? `<span class="spr free">Free</span>` : `<span class="spr">$${s.price}</span>`;
+    const licBadge = s.license==='CC0'?'<span class="bdg bc">CC0</span>':s.license==='CC'?'<span class="bdg bi">CC</span>':'<span class="bdg bac">RF</span>';
+    const tagHtml = s.tags.slice(0,3).map(t=>`<span class="tag">${t}</span>`).join('');
+    return `<div class="sc" data-genre="${s.genre}" data-price="${s.price}">
+      <div class="sc-hd"><div>${licBadge}${s.verified?'<span class="verified-ico" style="margin-left:6px">✓</span>':''}</div><span style="font-size:11px;color:var(--tx3);font-family:var(--fm)">${s.bpm?s.bpm+' BPM':''}</span></div>
+      <div class="swv" onclick='playSound(${JSON.stringify(s).replace(/'/g,"\\'")})'>${waves}<div class="ply">▶</div></div>
+      <div class="st">${s.title}</div>
+      <div class="sc2">by ${s.creator} · ${s.genre}${s.key?` · ${s.key}`:''}</div>
+      <div class="stags">${tagHtml}</div>
+      <div class="sf">${priceLbl}<button class="btn btn-p btn-sm" onclick='openBuyModal(${JSON.stringify(s).replace(/'/g,"\\'")})'>${s.price===0?'Download':'Get License'}</button></div>
+    </div>`;
+  }).join('');
+}
+
+function filterBy(genre, btn) {
+  document.querySelectorAll('.fc').forEach(b=>b.classList.remove('on'));
+  btn.classList.add('on');
+  activeFilter = genre;
+  filterMarket();
+}
+
+function filterMarket() {
+  const q = document.getElementById('mktSearch').value.toLowerCase();
+  let list = sounds;
+  if (activeFilter !== 'all') {
+    if (activeFilter === 'free') list = list.filter(s => s.price === 0);
+    else list = list.filter(s => s.genre === activeFilter);
+  }
+  if (q) list = list.filter(s => s.title.toLowerCase().includes(q) || s.creator.toLowerCase().includes(q) || s.tags.some(t=>t.includes(q)));
+  renderSounds(list);
+}
+
+// ─── PLAYER ───
+function playSound(s) {
+  currentPlaying = s;
+  isPlaying = true;
+  playerProgress = 0;
+  document.getElementById('playerInfo').innerHTML = `<strong>${s.title}</strong><span>${s.creator} · ${s.genre}</span>`;
+  document.getElementById('playerBar').classList.add('on');
+  document.getElementById('playBtn').textContent = '⏸';
+  clearInterval(playerTimer);
+  const dur = 30 + Math.random() * 30;
+  playerTimer = setInterval(() => {
+    if (!isPlaying) return;
+    playerProgress += (100 / (dur * 10));
+    if (playerProgress >= 100) { playerProgress = 0; }
+    document.getElementById('progressFill').style.width = playerProgress + '%';
+    const secs = Math.floor((playerProgress / 100) * dur);
+    document.getElementById('playerTime').textContent = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
+  }, 100);
+}
+
+function togglePlay() {
+  isPlaying = !isPlaying;
+  document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+}
+function playerPrev() { toast('⏮ Previous track'); }
+function playerNext() { toast('⏭ Next track'); }
+function closePlayer() {
+  document.getElementById('playerBar').classList.remove('on');
+  clearInterval(playerTimer);
+  isPlaying = false;
+}
+function seekPlayer(e) {
+  const bar = document.getElementById('progressBar');
+  playerProgress = (e.offsetX / bar.offsetWidth) * 100;
+}
+
+// ─── BUY MODAL ───
+function openBuyModal(s) {
+  currentPlaying = s;
+  document.getElementById('modalTitle').textContent = `License: ${s.title}`;
+  document.getElementById('modalDesc').textContent = `by ${s.creator} — Choose the license that fits your project.`;
+  const opts = s.price === 0 ?
+    `<div class="lo sel"><strong>Free Download</strong><span>Personal &amp; commercial use · Attribution required</span><span class="lo-pr">$0</span></div>` :
+    `<div class="lo sel" onclick="selectLic(this)"><strong>Personal License</strong><span>Non-commercial projects, YouTube (under 50K views)</span><span class="lo-pr">$${s.price}</span></div>
+    <div class="lo" onclick="selectLic(this)"><strong>Commercial License</strong><span>Unlimited commercial use, film, TV, advertising</span><span class="lo-pr">$${(s.price * 2.5).toFixed(0)}</span></div>
+    <div class="lo" onclick="selectLic(this)"><strong>Broadcast + Sync</strong><span>All commercial rights + streaming platforms + sync</span><span class="lo-pr">$${(s.price * 5).toFixed(0)}</span></div>`;
+  document.getElementById('licOpts').innerHTML = opts;
+  document.getElementById('buyModal').classList.add('on');
+}
+function selectLic(el) {
+  document.querySelectorAll('.lo').forEach(l=>l.classList.remove('sel'));
+  el.classList.add('sel');
+}
+function closeBuyModal() { document.getElementById('buyModal').classList.remove('on'); }
+function completePurchase() {
+  closeBuyModal();
+  if (currentPlaying) toast(`✅ "${currentPlaying.title}" licensed & added to your Locker!`);
+}
+
+// ─────────────────── SCANNER ───────────────────
+const recentScans = [
+  {name:'amen_break.wav',status:'match',badge:'⚠ Match',badgeClass:'bw'},
+  {name:'jazz_loop_01.aiff',status:'clear',badge:'✓ Clear',badgeClass:'bc'},
+  {name:'808_sub_c.wav',status:'clear',badge:'✓ Clear',badgeClass:'bc'},
+  {name:'orchestral_hit.mp3',status:'match',badge:'⚠ Match',badgeClass:'ba'},
+  {name:'vinyl_crackle.wav',status:'clear',badge:'✓ Clear',badgeClass:'bc'},
+];
+function buildRecentScans() {
+  const icons = {'match':'⚠️','clear':'✅'};
+  document.getElementById('recList').innerHTML = recentScans.map(s=>`
+    <div class="ri" onclick="toast('Loading scan: ${s.name}')">
+      <div class="ri-ico">${icons[s.status]||'🎵'}</div>
+      <div class="ri-info"><strong>${s.name}</strong><span>2h ago</span></div>
+      <span class="bdg ${s.badgeClass}">${s.badge}</span>
+    </div>`).join('');
+}
+
+const demoResults = [
+  {title:"Amen Break",artist:"The Winstons · 'Amen, Brother' (1969)",clear:false,bpm:"136",key:"—",dur:"5.2s",genre:"Funk / Breaks",lic:"Copyrighted (US)",rh:"Harrick Music (disputed)",conf:"97.4% match",tags:["break","classic","funk","snare","iconic"],actsClear:false},
+  {title:"Original Work — No Match Found",artist:"No known copyright match detected",clear:true,bpm:"87",key:"Gm",dur:"3.8s",genre:"Hip-Hop",lic:"Clear to use",rh:"Unregistered",conf:"99.1% original",tags:["original","clear","hip-hop","loop","bass"],actsClear:true},
+  {title:"Blue (Da Ba Dee) sample",artist:"Eiffel 65 · 'Blue' (1998)",clear:false,bpm:"128",key:"Dm",dur:"4.1s",genre:"Eurodance",lic:"Copyrighted",rh:"ZYX Music GmbH",conf:"94.8% match",tags:["eurodance","90s","synth","vocal","hook"],actsClear:false},
+];
+let demoIndex = 0;
+
+function triggerDemo(e) {
+  e.stopPropagation();
+  const demo = demoResults[demoIndex % demoResults.length];
+  demoIndex++;
+  runScan(demo, `demo_sample_${demoIndex}.wav`);
+}
+function dzOver(e) { e.preventDefault(); document.getElementById('dz').classList.add('over'); }
+function dzOut() { document.getElementById('dz').classList.remove('over'); }
+function dzDrop(e) { e.preventDefault(); dzOut(); if (e.dataTransfer.files[0]) startScan(e.dataTransfer.files[0]); }
+
+function startScan(file) {
+  const r = demoResults[demoIndex % demoResults.length]; demoIndex++;
+  runScan(r, file.name);
+}
+
+function runScan(result, filename) {
+  document.getElementById('dz').style.display = 'none';
+  document.getElementById('scanRes').classList.remove('on');
+  const prog = document.getElementById('scanProg');
+  prog.classList.add('on');
+  document.getElementById('scanFileName').textContent = filename;
+
+  const steps = ['ps1','ps2','ps3','ps4'];
+  const stats = ['s1stat','s2stat','s3stat','s4stat'];
+  const statLabels = ['Generating fingerprint…','Matching patterns…','Querying 3 databases…','Classifying audio…'];
+  const doneLabels = ['Fingerprint ready','48M tracks checked','3 DBs queried','Tags generated'];
+  const pcts = ['24%','52%','78%','100%'];
+
+  steps.forEach(id => { const el=document.getElementById(id); el.className='ps'; });
+  stats.forEach((id,i) => { document.getElementById(id).textContent='Waiting…'; });
+  document.getElementById('progFill').style.width = '0%';
+
+  let delay = 0;
+  steps.forEach((id, i) => {
+    setTimeout(()=>{
+      steps.forEach(s=>document.getElementById(s).classList.remove('active'));
+      document.getElementById(id).classList.add('active');
+      document.getElementById(stats[i]).textContent = statLabels[i];
+      document.getElementById('scanPct').textContent = pcts[i];
+      document.getElementById('progFill').style.width = pcts[i];
+    }, delay);
+    setTimeout(()=>{
+      document.getElementById(id).classList.remove('active');
+      document.getElementById(id).classList.add('done');
+      document.getElementById(id).querySelector('.ps-ico').textContent = '✅';
+      document.getElementById(stats[i]).textContent = doneLabels[i];
+    }, delay + 700);
+    delay += 900;
+  });
+  setTimeout(()=>showResults(result, filename), delay + 200);
+}
+
+function showResults(r, filename) {
+  document.getElementById('scanProg').classList.remove('on');
+  document.getElementById('scanRes').classList.add('on');
+
+  const alertHtml = r.clear
+    ? `<div class="clear-alert"><span class="alert-ico">✅</span><div class="alert-text"><strong>No copyright match found</strong><p>This sample appears to be original or unregistered. Safe to use commercially.</p></div></div>`
+    : `<div class="match-alert"><span class="alert-ico">⚠️</span><div class="alert-text"><strong>Copyright match detected</strong><p>This sample matches a copyrighted work. Clearance required before commercial use.</p></div></div>`;
+  document.getElementById('resAlert').innerHTML = alertHtml;
+  document.getElementById('resTitle').textContent = r.title;
+  document.getElementById('resArtist').textContent = r.artist;
+  document.getElementById('resBadge').className = 'bdg ' + (r.clear ? 'bc' : 'bw');
+  document.getElementById('resBadge').textContent = r.clear ? '✓ Clear' : '⚠ Match Found';
+  document.getElementById('resConf').textContent = r.conf;
+  document.getElementById('rmBpm').textContent = r.bpm;
+  document.getElementById('rmKey').textContent = r.key;
+  document.getElementById('rmDur').textContent = r.dur;
+  document.getElementById('rmGenre').textContent = r.genre;
+  document.getElementById('rmLic').textContent = r.lic;
+  document.getElementById('rmLic').style.color = r.clear ? 'var(--gn)' : 'var(--rd)';
+  document.getElementById('rmRh').textContent = r.rh;
+  document.getElementById('scanTime').textContent = new Date().toLocaleTimeString();
+
+  // Waveform
+  const wvCont = document.getElementById('resWave');
+  wvCont.innerHTML = Array.from({length:90},()=>
+    `<div class="wv" style="height:${4+Math.random()*38}px;opacity:${0.4+Math.random()*0.6}"></div>`
+  ).join('');
+
+  // Tags
+  const tagColors = ['','ta','','tp','','ta'];
+  document.getElementById('resTags').innerHTML = r.tags.map((t,i)=>`<span class="tag ${tagColors[i%tagColors.length]}">${t}</span>`).join('');
+
+  // Actions
+  document.getElementById('resActs').innerHTML = r.clear
+    ? `<button class="btn btn-p" onclick="toast('✅ Added to License Locker!')">Add to Locker</button>
+       <button class="btn btn-s" onclick="toast('📄 Report exported!')">Export Report</button>`
+    : `<button class="btn btn-p" onclick="toast('Opening clearance wizard…')">Clear This Sample →</button>
+       <button class="btn btn-pu" onclick="toast('🔍 Finding cleared alternatives…')">Find Cleared Alternatives</button>
+       <button class="btn btn-g btn-sm" onclick="toast('📄 Report saved!')">Export Report</button>`;
+
+  // Add to recent
+  recentScans.unshift({name:filename,status:r.clear?'clear':'match',badge:r.clear?'✓ Clear':'⚠ Match',badgeClass:r.clear?'bc':'bw'});
+  if(recentScans.length>6) recentScans.pop();
+  buildRecentScans();
+}
+
+function resetScanner() {
+  document.getElementById('dz').style.display = '';
+  document.getElementById('scanRes').classList.remove('on');
+  document.getElementById('scanProg').classList.remove('on');
+}
+
+// ─────────────────── LICENSE LOCKER ───────────────────
+const licenses = [
+  {id:1,asset:"Neo Soul Drum Kit",type:"Royalty-Free Commercial",date:"2025-06-18",hash:"0x3a8fc72e4b91d03f2c58e7a914b2cc77d3f8e520",nft:"CSAI-7734",source:"ClearSound Market",icon:"🥁",bg:"rgba(0,232,204,.12)",exp:"Never",usage:"Unlimited"},
+  {id:2,asset:"Synthwave Bass Pack",type:"Royalty-Free Commercial",date:"2025-05-02",hash:"0x9b14ee30fac28d475f22c7b83014a98fc55a77e1",nft:"CSAI-6821",source:"ClearSound Market",icon:"🎹",bg:"rgba(139,92,246,.12)",exp:"Never",usage:"Unlimited"},
+  {id:3,asset:"Cinematic Tension Swells",type:"Sync License — Broadcast",date:"2025-04-14",hash:"0xd47b83c19e6520a31fc2db97e4b80135af2770c8",nft:"CSAI-5903",source:"OrchestraVault",icon:"🎻",bg:"rgba(245,158,11,.12)",exp:"2026-04-14",usage:"3 broadcasts"},
+  {id:4,asset:"Amen Break Repack",type:"CC0 — Public Domain",date:"2025-03-30",hash:"0x007f1e93bc4d72a30e8c5f4b19d83aa2c7f810b6",nft:"CSAI-5417",source:"LoopArchive",icon:"🔊",bg:"rgba(16,185,129,.12)",exp:"Never",usage:"Unlimited"},
+  {id:5,asset:"Lo-Fi Chill Loops Vol.3",type:"Royalty-Free Personal",date:"2025-06-01",hash:"0x51ac984fd20b73e6192c47bd85f0e2aa4d77cb31",nft:"CSAI-7201",source:"CassetteDreams",icon:"📻",bg:"rgba(0,232,204,.12)",exp:"2026-06-01",usage:"Non-commercial only"},
+  {id:6,asset:"Trap 808 Essentials",type:"CC0 — Public Domain",date:"2025-02-11",hash:"0xe80c3714af95d28b4e720f67c31904ab86f520d9",nft:"CSAI-4388",source:"ATLBeatLab",icon:"🔈",bg:"rgba(139,92,246,.12)",exp:"Never",usage:"Unlimited"},
+];
+
+function buildLocker() {
+  document.getElementById('lockerList').innerHTML = licenses.map(l => {
+    const expiring = l.exp !== 'Never' && new Date(l.exp) < new Date(Date.now()+30*24*3600*1000);
+    return `<div class="li" id="li-${l.id}" onclick="toggleLi(${l.id})">
+      <div class="li-main">
+        <div class="li-ico" style="background:${l.bg}">${l.icon}</div>
+        <div class="li-info">
+          <strong>${l.asset}</strong>
+          <span>${l.type} · Licensed ${l.date}</span>
+        </div>
+        <div class="li-acts">
+          ${expiring?'<span class="bdg ba">Expiring</span>':'<span class="bdg bac">Verified ✓</span>'}
+          <button class="btn btn-g btn-xs" onclick="event.stopPropagation();toast('📄 Certificate downloaded!')">Export</button>
+        </div>
+      </div>
+      <div class="li-det">
+        <div class="cert">
+          <div class="cr"><span class="ck">Asset</span><span class="cv">${l.asset}</span></div>
+          <div class="cr"><span class="ck">NFT Certificate</span><span class="cv" style="color:var(--pu)">${l.nft}</span></div>
+          <div class="cr"><span class="ck">Blockchain Hash</span><span class="cv hash" onclick="copyHash('${l.hash}')">${l.hash.slice(0,20)}…${l.hash.slice(-8)}</span></div>
+          <div class="cr"><span class="ck">Network</span><span class="cv">Polygon (MATIC)</span></div>
+          <div class="cr"><span class="ck">License Type</span><span class="cv">${l.type}</span></div>
+          <div class="cr"><span class="ck">Source</span><span class="cv">${l.source}</span></div>
+          <div class="cr"><span class="ck">Issued</span><span class="cv">${l.date}</span></div>
+          <div class="cr"><span class="ck">Expires</span><span class="cv" style="color:${l.exp==='Never'?'var(--gn)':'var(--am)'}">${l.exp}</span></div>
+          <div class="cr"><span class="ck">Usage Rights</span><span class="cv">${l.usage}</span></div>
+        </div>
+        <div style="display:flex;gap:8px;margin-top:12px;flex-wrap:wrap">
+          <button class="btn btn-p btn-sm" onclick="event.stopPropagation();toast('📋 Cert copied to clipboard!')">Copy Certificate</button>
+          <button class="btn btn-s btn-sm" onclick="event.stopPropagation();toast('📄 PDF exported!')">Download PDF</button>
+          <button class="btn btn-g btn-sm" onclick="event.stopPropagation();window.open('https://polygonscan.com','_blank')">View on Chain ↗</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function toggleLi(id) {
+  const el = document.getElementById('li-'+id);
+  el.classList.toggle('exp');
+}
+function copyHash(h) {
+  navigator.clipboard.writeText(h).catch(()=>{});
+  toast('📋 Hash copied: ' + h.slice(0,16) + '…');
+}
+
+// ─────────────────── LEGAL AI ─────────────────────
+const demoResponses = {
+  'default': `<p>That's a great question about music licensing. Let me break this down clearly.</p><p>Music copyright law involves two separate copyrights: the <strong>composition</strong> (melody + lyrics, owned by the songwriter/publisher) and the <strong>master recording</strong> (the specific recorded version, owned by the label or artist).</p><p>To legally use a copyrighted sample commercially, you typically need to clear <em>both</em> rights — a <strong>sync/mechanical license</strong> from the publisher and a <strong>master use license</strong> from the rights holder.</p><p class="disclaimer">⚠️ This is general information. Consult a music attorney for advice specific to your situation.</p>`,
+  '2second': `<p>The "2-second rule" is a <strong>myth</strong> — there is no legal minimum length for copyright infringement. Even a fraction of a second can infringe if it's recognizable.</p><p>The landmark case <strong>Bridgeport Music v. Dimension Films (2005)</strong> established that any digital sampling of a copyrighted sound recording — regardless of length — requires a license under U.S. law.</p><p>Key cases to know:</p><ul><li><strong>Grand Upright v. Warner (1991)</strong> — Biz Markie's "Alone Again" lost over a 3-note sample</li><li><strong>VMG Salsoul v. Ciccone (2016)</strong> — A 0.23-second horn hit was ruled de minimis (too small to infringe)</li><li>These cases show courts apply a case-by-case analysis</li></ul><p>The safest position: <strong>always license any recognizable sample</strong>, regardless of length.</p><p class="disclaimer">⚠️ Consult a music attorney for advice on your specific situation.</p>`,
+  'mastervsync': `<p>These are two different licenses for two different rights in a piece of music:</p><p><strong>Sync License</strong> grants the right to "synchronize" the musical composition (the underlying song — melody and lyrics) with visual content like film, TV, ads, or video games. You get this from the music publisher or songwriter.</p><p><strong>Master License</strong> grants the right to use a specific sound recording — the actual studio performance you hear on the original track. You get this from whoever owns the master recording, usually the record label or independent artist.</p><p>For example, to use Billie Eilish's "Bad Guy" in your film, you'd need: (1) a sync license from the publisher for the song, and (2) a master license from Interscope Records for the recording.</p><p>Many producers instead use <strong>royalty-free music</strong> or <strong>sample packs</strong> from platforms like ClearSound, which bundle both rights into a single license.</p><p class="disclaimer">⚠️ Licensing costs vary enormously. A music attorney can help negotiate rates.</p>`,
+  'contentid': `<p>YouTube's <strong>Content ID</strong> is an automated fingerprinting system that scans uploaded videos against a database of copyrighted content registered by rights holders.</p><p>When a match is found, the rights holder can choose to:</p><ul><li><strong>Monetize</strong> — Ads run on your video and revenue goes to them</li><li><strong>Track</strong> — They see viewership data but take no action</li><li><strong>Block</strong> — Your video is blocked in specific countries or globally</li></ul><p>Even <strong>royalty-free music</strong> can trigger Content ID if the original creator registered it before licensing to you. This is why ClearSound issues <strong>blockchain certificates</strong> — they serve as timestamped proof of your license predating any claim.</p><p>If you receive a claim, you can dispute it by providing your license documentation. Claims are usually resolved within 30 days.</p><p class="disclaimer">⚠️ For repeated or large-scale Content ID disputes, consider consulting a digital rights attorney.</p>`,
+  'royaltyfree': `<p><strong>Royalty-free does NOT mean free.</strong> It means you pay once and don't owe ongoing royalties based on usage.</p><p>Standard royalties work like this: every time a song plays on radio, streams, or is sold, the rights holder earns a royalty payment. This gets complex and expensive for productions.</p><p>Royalty-free licensing replaces this with a <strong>single upfront fee</strong> that grants you specific usage rights forever (or for a defined term). You're buying out the royalty obligation.</p><p>Important caveats:</p><ul><li>RF licenses have <strong>usage restrictions</strong> (personal vs commercial, platform limits, broadcast caps)</li><li>Some RF licenses exclude streaming platforms or require attribution</li><li>The term "royalty-free" is not legally standardized — always read the actual license agreement</li></ul><p>ClearSound's RF licenses clearly specify exactly what's permitted, backed by a blockchain certificate.</p><p class="disclaimer">⚠️ Always read the full license terms before commercial use.</p>`,
+  'publicdomain': `<p>Public domain works are no longer protected by copyright and can be used freely — including commercially — without a license. But it's more complicated than it sounds.</p><p><strong>How works enter public domain (US):</strong></p><ul><li>Works published before 1928 are public domain</li><li>Works published 1928–1977 with expired copyright terms</li><li>Works where the author explicitly dedicated them (CC0)</li></ul><p><strong>The critical trap: master recordings are different.</strong> A song's composition may be public domain, but the specific sound recording is often still protected. For example, a 1925 jazz standard's sheet music may be free — but the 1965 recording of it could be protected until 2060.</p><p>Additionally, some historical recordings have complex international rights. A recording that's public domain in the US may still be protected in the EU (70 years from publication).</p><p>Always verify public domain status for <em>both</em> the composition and the specific recording in your target territory.</p><p class="disclaimer">⚠️ Public domain determinations can be complex. When in doubt, consult a music attorney.</p>`,
+  'fairuse': `<p>Fair use is a <strong>legal defense</strong>, not a permission — meaning you can only claim it after being sued, and courts decide case-by-case. There's no guaranteed "safe" use of copyrighted music.</p><p>Courts evaluate four factors:</p><ul><li><strong>Purpose</strong> — Commercial use weighs against fair use; transformative use favors it</li><li><strong>Nature</strong> — Factual/educational content gets more latitude than creative works</li><li><strong>Amount</strong> — Using less of the original favors fair use, but there's no hard percentage</li><li><strong>Market effect</strong> — Does your use harm the market for the original? Most important factor.</li></ul><p>Music sampling cases rarely succeed on fair use grounds. The <strong>2 Live Crew v. Acuff-Rose (1994)</strong> Supreme Court case allowed a parody, but that's a narrow exception.</p><p><strong>Practically speaking:</strong> for any commercial project, fair use is a risky defense. Licensing is always safer and often cheaper than litigation.</p><p class="disclaimer">⚠️ Fair use analysis is highly fact-specific. Do not rely on a general assessment for your specific project — consult a music attorney.</p>`,
+};
+
+function getResponse(q) {
+  const lower = q.toLowerCase();
+  if (lower.includes('2 second') || lower.includes('two second') || lower.includes('short')) return demoResponses['2second'];
+  if (lower.includes('master') || lower.includes('sync')) return demoResponses['mastervsync'];
+  if (lower.includes('content id') || lower.includes('youtube') || lower.includes('contentid')) return demoResponses['contentid'];
+  if (lower.includes('royalty')) return demoResponses['royaltyfree'];
+  if (lower.includes('public domain')) return demoResponses['publicdomain'];
+  if (lower.includes('fair use')) return demoResponses['fairuse'];
+  return demoResponses['default'];
+}
+
+function askQuestion(q) {
+  document.getElementById('chatInput').value = q;
+  sendChat();
+}
+
+function chatKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendChat(); }
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 110) + 'px';
+}
+
+async function sendChat() {
+  const inp = document.getElementById('chatInput');
+  const q = inp.value.trim();
+  if (!q) return;
+  inp.value = '';
+  inp.style.height = '40px';
+
+  addMsg('u', q);
+  const tyInd = document.getElementById('typingInd');
+  tyInd.classList.add('on');
+  scrollChat();
+
+  if (apiKey) {
+    try {
+      const resp = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {'Content-Type':'application/json'},
+        body: JSON.stringify({
+          model: 'claude-sonnet-4-20250514',
+          max_tokens: 1000,
+          system: 'You are ClearSound AI\'s legal assistant, specializing in music copyright, sample licensing, and music publishing law. Help music producers, YouTubers, game developers, and podcasters understand their licensing obligations clearly and concisely. Respond in clean HTML using <p>, <strong>, <ul>, <li> tags only. Keep answers practical and actionable. Always add a <p class="disclaimer"> at the end recommending consultation with a music attorney for complex or jurisdiction-specific matters.',
+          messages: [{role:'user',content:q}]
+        })
+      });
+      const data = await resp.json();
+      tyInd.classList.remove('on');
+      addMsg('ai', data.content[0].text, true);
+    } catch(e) {
+      tyInd.classList.remove('on');
+      addMsg('ai', '<p>I encountered an error connecting to the AI service. Please check your API key and try again.</p>', true);
+    }
+  } else {
+    setTimeout(()=>{
+      tyInd.classList.remove('on');
+      addMsg('ai', getResponse(q), true);
+    }, 1200 + Math.random() * 800);
+  }
+}
+
+function addMsg(type, content, isHtml=false) {
+  const cms = document.getElementById('chatMsgs');
+  const div = document.createElement('div');
+  div.className = `msg ${type}`;
+  const av = type === 'ai' ? '⚖️' : 'MJ';
+  div.innerHTML = `<div class="mav">${av}</div><div class="mb">${isHtml ? content : escHtml(content)}</div>`;
+  cms.appendChild(div);
+  scrollChat();
+}
+
+function scrollChat() {
+  const cms = document.getElementById('chatMsgs');
+  setTimeout(()=>cms.scrollTop = cms.scrollHeight, 50);
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+}
+
+// ─────────────────── TOAST ───────────────────
+let toastTimer;
+function toast(msg) {
+  const el = document.getElementById('toastEl');
+  el.textContent = msg;
+  el.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>el.classList.remove('on'), 2800);
+}
+
+// ─────────────────── INIT ─────────────────────
+buildMarket();
+buildRecentScans();
+buildLocker();
+
+// Hide API note if key is set
+if (apiKey) document.getElementById('apiNote').style.display = 'none';
+</script>
+</body>
+</html>
